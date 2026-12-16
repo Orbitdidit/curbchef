@@ -43,9 +43,11 @@ export default function CurbDropCard({ drop }) {
     });
 
     // Create a pre-filled order for the drop
+    const dropTruck = await base44.entities.FoodTruck.get(drop.truck_id);
     await base44.entities.Order.create({
       truck_id: drop.truck_id,
       truck_name: drop.truck_name,
+      truck_owner_email: (dropTruck?.owner_email || '').toLowerCase(),
       customer_email: user.email,
       customer_name: user.full_name,
       items: [{ name: drop.title, price: drop.deal_price, quantity: 1 }],

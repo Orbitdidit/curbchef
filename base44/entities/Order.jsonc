@@ -8,6 +8,10 @@
     "truck_name": {
       "type": "string"
     },
+    "truck_owner_email": {
+      "type": "string",
+      "description": "Owner email of the truck, lets the vendor see and update this order"
+    },
     "customer_email": {
       "type": "string"
     },
@@ -97,7 +101,19 @@
         "picked_up",
         "cancelled"
       ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "yellow",
+        "green",
+        "purple",
+        "red"
+      ],
       "default": "pending_payment"
+    },
+    "ready_at": {
+      "type": "string",
+      "description": "ISO time the vendor says the order will be ready (set by Ready in X min)"
     },
     "pickup_time": {
       "type": "string"
@@ -141,10 +157,34 @@
       "data.customer_email": "{{user.email}}"
     },
     "read": {
-      "data.customer_email": "{{user.email}}"
+      "$or": [
+        {
+          "data.customer_email": "{{user.email}}"
+        },
+        {
+          "data.truck_owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "update": {
-      "data.customer_email": "{{user.email}}"
+      "$or": [
+        {
+          "data.customer_email": "{{user.email}}"
+        },
+        {
+          "data.truck_owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "delete": {
       "user_condition": {

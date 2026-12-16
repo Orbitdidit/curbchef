@@ -149,6 +149,7 @@ Deno.serve(async (req) => {
     const order = await base44.asServiceRole.entities.Order.create({
       truck_id,
       truck_name: truck.name,
+      truck_owner_email: (truck.owner_email || '').toLowerCase(),
       customer_email: user.email,
       customer_name: user.full_name,
       items: verifiedItems,

@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, Bell, ClipboardList } from 'lucide-react';
 import { useToast } from '@/components/ui/use-toast';
 import OrderEtaBadge from '@/components/vendor/OrderEtaBadge';
+import ReadySoonButtons from '@/components/vendor/ReadySoonButtons';
 import { parseServerDate, formatLocalTime } from '@/lib/timeUtils';
 
 function etaMinsLeft(order) {
@@ -71,6 +72,7 @@ function OrderCard({ order, advance }) {
         ))}
       </div>
 
+      {order.status === 'preparing' && <ReadySoonButtons order={order} />}
       <button
         onClick={() => advance.mutate(order)}
         disabled={advance.isPending}

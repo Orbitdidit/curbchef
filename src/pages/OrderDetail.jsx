@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useParams, Link } from 'react-router-dom';
 import { ChevronLeft, MapPin, Phone, Copy, Check } from 'lucide-react';
 import CustomerEtaCard from '@/components/order/CustomerEtaCard';
+import ReadyAlert from '@/components/order/ReadyAlert';
 import { useToast } from '@/components/ui/use-toast';
 import { parseServerDate, formatLocalTime } from '@/lib/timeUtils';
 
@@ -39,7 +40,7 @@ export default function OrderDetail() {
       }
       return base44.entities.Order.get(id);
     },
-    refetchInterval: 8000,
+    refetchInterval: 5000,
   });
 
   const { data: truck } = useQuery({
@@ -93,6 +94,8 @@ export default function OrderDetail() {
           </h1>
           <p className="text-sm mt-1 font-semibold" style={{ color: 'var(--cc-accent-2)' }}>{readyLabel}</p>
         </div>
+
+        <ReadyAlert order={order} />
 
         {/* Progress tracker */}
         <div className="relative flex items-center justify-between mb-8">

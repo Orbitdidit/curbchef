@@ -75,9 +75,11 @@ export default function Cart() {
 
       if (res.data?.truck_not_connected) {
         toast({ title: "This truck isn't accepting payments yet.", description:"Order saved — you'll pay at pickup.", duration: 4000 });
+        const orderTruck = await base44.entities.FoodTruck.get(cart.truckId);
         const order = await base44.entities.Order.create({
           truck_id: cart.truckId,
           truck_name: cart.truckName,
+          truck_owner_email: (orderTruck?.owner_email || '').toLowerCase(),
           customer_email: user.email,
           customer_name: user.full_name,
           items: cart.items,
