@@ -1,4 +1,6 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
+import { useAuth } from '@/lib/AuthContext';
+import { watchOrders, refreshInterval } from '@/components/order/orderFreshness';
 import { base44 } from '@/api/base44Client';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
@@ -18,12 +20,14 @@ const statusConfig = {
 export default function Orders() {
   const queryClient = useQueryClient();
 
+  const email = useAuth().user?.email;
   const { data: orders = [], isLoading } = useQuery({
-    queryKey: ['my-orders'],
-    queryFn: async () => {
-      const user = await base44.auth.me();
-      return base44.entities.Order.filter({ customer_email: user.email },'-created_date');
-    },
+    queryKey: ['my-orders', email],
+    enabled: !!email,
+    queryFn: () => base44.entities.Order.filter({ customer_email: email }, '-created_date'),
+    refetchInterval: refreshInterval,
+    refetchOnWindowFocus: 'always',
+    refetchOnReconnect: 'always',
   });
 
   const { data: nearbyTrucks = [] } = useQuery({
@@ -35,6 +39,7 @@ export default function Orders() {
     () => queryClient.invalidateQueries({ queryKey: ['my-orders'] }),
     [queryClient]
   );
+  useEffect(() => watchOrders(base44.entities.Order, email, onRefresh), [email, onRefresh]);
   const { pullDist, refreshing } = usePullToRefresh({ onRefresh });
 
   const activeOrders = orders.filter(o => ['placed','preparing','ready'].includes(o.status));

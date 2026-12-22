@@ -5,6 +5,8 @@ import { ChevronLeft, ChevronRight, MapPin, Upload, Plus, Trash2, Check, Flame, 
 import { useToast } from '@/components/ui/use-toast';
 import OnboardingGuideChat from '@/components/onboarding/OnboardingGuideChat';
 import PermitsStep from '@/components/onboarding/PermitsStep';
+import UploadFeedback from '@/components/onboarding/UploadFeedback';
+import { locate, locationMessage, uploadChange } from '@/components/onboarding/recovery';
 
 const STEPS = ['Vendor Type','Basic Info','Location','Permits','Media','Menu','Go Live','Kitchen Check','Preview'];
 
@@ -42,34 +44,25 @@ export default function OnboardTruck() {
 
   const set = (key, val) => setForm(f => ({ ...f, [key]: val }));
 
-  const uploadFile = async (file) => {
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
-    return file_url;
-  };
-
+  const [uploads, setUploads] = useState({});
+  const [locating, setLocating] = useState(false);
+  const [locationError, setLocationError] = useState('');
+  const uploading = Object.values(uploads).includes('busy');
   const handleFileUpload = async (e, key) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    toast({ title:'Uploading...'});
-    const url = await uploadFile(file);
-    set(key, url);
-    toast({ title:'Uploaded!'});
-  };
-
-  const handleFoodImageUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    if (form.food_images.length >= 5) return toast({ title:'Max 5 images', variant:'destructive'});
-    const url = await uploadFile(file);
-    set('food_images', [...form.food_images, url]);
-  };
-
-  const handleKitchenCheck = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const url = await uploadFile(file);
-    set('kitchen_check_photo', url);
-    set('kitchen_check_time', new Date().toISOString());
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || uploads[key] === 'busy') return;
+    if (key === 'food_images' && form.food_images.length >= 5) return toast({ title:'Max 5 images', variant:'destructive' });
+    const mark = status => setUploads(prev => ({ ...prev, [key]: status }));
+    mark('busy');
+    try {
+      const apply = await uploadChange(args => base44.integrations.Core.UploadFile(args), file, key);
+      setForm(apply);
+      mark(null);
+      toast({ title:'Uploaded!' });
+    } catch {
+      mark('failed');
+    }
   };
 
   const addMenuItem = () => set('menu_items', [...form.menu_items, { name:'', price:'', prep_time:''}]);
@@ -80,12 +73,18 @@ export default function OnboardTruck() {
     set('menu_items', items);
   };
 
-  const handleGeolocate = () => {
-    navigator.geolocation?.getCurrentPosition(pos => {
-      set('latitude', pos.coords.latitude);
-      set('longitude', pos.coords.longitude);
-      toast({ title:'Location captured!'});
-    });
+  const handleGeolocate = async () => {
+    setLocating(true);
+    setLocationError('');
+    try {
+      const coords = await locate(navigator.geolocation);
+      setForm(prev => ({ ...prev, ...coords }));
+      toast({ title:'Location captured!' });
+    } catch (error) {
+      setLocationError(locationMessage(error));
+    } finally {
+      setLocating(false);
+    }
   };
 
   const handleSubmit = async () => {
@@ -108,6 +107,7 @@ export default function OnboardTruck() {
   };
 
   const canNext = () => {
+    if (uploading) return false;
     if (step === 0) return !!form.vendor_type;
     if (step === 1) return form.truck_name && form.owner_name && form.email;
     if (step === 2) return form.city;
@@ -287,12 +287,13 @@ export default function OnboardTruck() {
               <input type="text" placeholder="Houston, TX" value={form.city}
                 onChange={e => set('city', e.target.value)} className={inputClass} style={inputStyle} />
             </div>
-            <button onClick={handleGeolocate}
+            <button onClick={handleGeolocate} disabled={locating}
               className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-bold text-sm"
               style={{ background: 'rgba(var(--cc-accent-rgb),0.08)', color:'var(--cc-accent)', border:'1px solid rgba(var(--cc-accent-rgb),0.25)' }}>
               <MapPin className="w-4 h-4" />
-              {form.latitude ? ` ${form.latitude.toFixed(4)}, ${form.longitude.toFixed(4)}` : 'Use My Current Location'}
+              {locating ? 'Finding location…' : locationError ? 'Try location again' : form.latitude != null ? ` ${form.latitude.toFixed(4)}, ${form.longitude.toFixed(4)}` : 'Use My Current Location'}
             </button>
+            {locationError && <p role="alert" className="text-sm text-discovery-amber">{locationError}</p>}
           </div>
         )}
 
@@ -302,6 +303,7 @@ export default function OnboardTruck() {
             form={form}
             set={set}
             handleFileUpload={handleFileUpload}
+            uploads={uploads}
             labelStyle={labelStyle}
             inputClass={inputClass}
             inputStyle={inputStyle}
@@ -335,9 +337,10 @@ export default function OnboardTruck() {
                       <Upload className="w-6 h-6" style={{ color: 'var(--cc-accent)' }} />
                       <span className="text-xs" style={{ color: 'var(--cc-ink-dim)' }}>Tap to upload</span>
                     </div>
-                    <input type="file" accept="image/*" className="hidden" onChange={e => handleFileUpload(e, key)} />
+                    <input type="file" accept="image/*" className="hidden" disabled={uploads[key] === 'busy'} onChange={e => handleFileUpload(e, key)} />
                   </label>
                 )}
+                <UploadFeedback state={uploads[key]} />
               </div>
             ))}
             <div>
@@ -357,10 +360,11 @@ export default function OnboardTruck() {
                   <label className="aspect-square rounded-xl flex items-center justify-center cursor-pointer"
                     style={{ background: 'var(--cc-bg-2)', border:'2px dashed rgba(var(--cc-accent-rgb),0.2)' }}>
                     <Plus className="w-6 h-6" style={{ color: 'var(--cc-accent)' }} />
-                    <input type="file" accept="image/*" className="hidden" onChange={handleFoodImageUpload} />
+                    <input type="file" accept="image/*" className="hidden" disabled={uploads.food_images === 'busy'} onChange={e => handleFileUpload(e, 'food_images')} />
                   </label>
                 )}
               </div>
+              <UploadFeedback state={uploads.food_images} />
             </div>
           </div>
         )}
@@ -473,9 +477,10 @@ export default function OnboardTruck() {
                     <p className="text-xs mt-1" style={{ color: 'var(--cc-ink-dim)' }}>Auto-timestamped for customers</p>
                   </div>
                 </div>
-                <input type="file" accept="image/*" capture="environment" className="hidden" onChange={handleKitchenCheck} />
+                <input type="file" accept="image/*" capture="environment" className="hidden" disabled={uploads.kitchen_check_photo === 'busy'} onChange={e => handleFileUpload(e, 'kitchen_check_photo')} />
               </label>
             )}
+            <UploadFeedback state={uploads.kitchen_check_photo} />
             <p className="text-xs text-center" style={{ color: 'var(--cc-ink-dim)' }}>
               Optional but strongly recommended. Increases customer trust by 40%.
             </p>
@@ -527,7 +532,7 @@ export default function OnboardTruck() {
               After submitting, our team will review your application and approve your truck within 24 hours.
             </p>
 
-            <button onClick={handleSubmit} disabled={submitting}
+            <button onClick={handleSubmit} disabled={submitting || uploading || locating}
               className="w-full py-4 rounded-full font-display text-base"
               style={{
                 background: 'linear-gradient(135deg,var(--cc-accent),var(--cc-accent-3))',
@@ -560,7 +565,7 @@ export default function OnboardTruck() {
             Continue <ChevronRight className="w-5 h-5"/>
           </button>
           {step >= 2 && (
-            <button onClick={() => setStep(s => s + 1)} className="w-full text-center mt-3 text-sm font-semibold" style={{ color: 'var(--cc-ink-dim)' }}>
+            <button disabled={uploading} onClick={() => setStep(s => s + 1)} className="w-full text-center mt-3 text-sm font-semibold" style={{ color: 'var(--cc-ink-dim)' }}>
               Skip this step
             </button>
           )}

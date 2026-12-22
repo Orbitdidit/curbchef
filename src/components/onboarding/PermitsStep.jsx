@@ -1,4 +1,5 @@
 import React from 'react';
+import UploadFeedback from '@/components/onboarding/UploadFeedback';
 import { Upload, Check, ExternalLink, ShieldCheck, AlertTriangle } from 'lucide-react';
 
 const OFFICIAL_RESOURCES = [
@@ -34,7 +35,7 @@ const DOCS_BY_TYPE = {
   private_chef: ['health_permit','food_handler_cert'],
 };
 
-function UploadRow({ label, fieldKey, value, onUpload, onRemove, required, hint }) {
+function UploadRow({ label, fieldKey, value, onUpload, onRemove, required, hint, uploads }) {
   return (
     <div>
       <div className="flex items-center gap-1.5 mb-1.5">
@@ -57,14 +58,15 @@ function UploadRow({ label, fieldKey, value, onUpload, onRemove, required, hint 
           <span className="text-xs" style={{ color: required ? 'var(--cc-ink-dim)':'var(--cc-ink-faint)'}}>
             {required ?'Upload document (PDF or photo)':'Upload (optional)'}
           </span>
-          <input type="file" accept="image/*,application/pdf" className="hidden" onChange={onUpload} />
+          <input type="file" accept="image/*,application/pdf" className="hidden" disabled={uploads[fieldKey] === 'busy'} onChange={onUpload} />
         </label>
       )}
+      <UploadFeedback state={uploads[fieldKey]} />
     </div>
   );
 }
 
-export default function PermitsStep({ form, set, handleFileUpload, labelStyle, inputClass, inputStyle }) {
+export default function PermitsStep({ form, set, handleFileUpload, labelStyle, inputClass, inputStyle, uploads = {} }) {
   const vendorType = form.vendor_type;
   const requiredDocs = DOCS_BY_TYPE[vendorType] || ['health_permit'];
 
@@ -144,7 +146,7 @@ export default function PermitsStep({ form, set, handleFileUpload, labelStyle, i
       )}
 
       {/* Permit Doc Upload */}
-      <UploadRow
+      <UploadRow uploads={uploads}
         label={vendorType ==='cottage_goods'?'COTTAGE FOOD LICENSE / PROOF':'HEALTH / OPERATING PERMIT'}
         fieldKey="permit_doc_url"
         value={form.permit_doc_url}
@@ -154,7 +156,7 @@ export default function PermitsStep({ form, set, handleFileUpload, labelStyle, i
         hint="PDF or photo"/>
 
       {/* Food Handler Cert */}
-      <UploadRow
+      <UploadRow uploads={uploads}
         label="FOOD HANDLER / FOOD MANAGER CERTIFICATE" fieldKey="food_handler_cert_url"
         value={form.food_handler_cert_url}
         onUpload={e => handleFileUpload(e, 'food_handler_cert_url')}
@@ -165,7 +167,7 @@ export default function PermitsStep({ form, set, handleFileUpload, labelStyle, i
 
       {/* Temporary Event Permit — pop-ups */}
       {needs('event_permit') && (
-        <UploadRow
+        <UploadRow uploads={uploads}
           label="TEMPORARY FOOD EVENT PERMIT" fieldKey="event_permit_url"
           value={form.event_permit_url || ''}
           onUpload={e => handleFileUpload(e,'event_permit_url')}

@@ -41,6 +41,8 @@ export default function OrderDetail() {
       return base44.entities.Order.get(id);
     },
     refetchInterval: 5000,
+    refetchOnWindowFocus: 'always',
+    refetchOnReconnect: 'always',
   });
 
   const { data: truck } = useQuery({
