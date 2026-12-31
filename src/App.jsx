@@ -59,6 +59,7 @@ import TopItems from './pages/TopItems.jsx';
 import VendorOnboarding from './pages/vendor/VendorOnboarding';
 import NotApproved from './pages/NotApproved.jsx';
 import SignIn from './pages/SignIn.jsx';
+import Splash from './pages/Splash.jsx';
 
 const SPLASH_URL = 'https://curbchef.app';
 
@@ -119,7 +120,7 @@ const AuthenticatedApp = () => {
     if (authError.type === 'user_not_registered') {
       return <UserNotRegisteredError />;
     } else if (authError.type === 'auth_required' && !(hasPreview && isPreviewPath(location.pathname))) {
-      return <SignIn navigateToLogin={navigateToLogin} />;
+      return <Splash navigateToLogin={navigateToLogin} />;
     }
   }
 
@@ -134,7 +135,7 @@ const AuthenticatedApp = () => {
 
   // Not signed in + gate applies → sign-in screen
   if (gateApplies && !isAuthenticated && !isOnboardRoute && !previewing) {
-    return <SignIn navigateToLogin={navigateToLogin} />;
+    return <Splash navigateToLogin={navigateToLogin} />;
   }
 
   // Signed in but not approved → friendly waitlist screen
