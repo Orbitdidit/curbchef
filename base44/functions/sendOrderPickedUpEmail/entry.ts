@@ -40,10 +40,10 @@ export default async function(req) {
     </div>
     <p style="margin:0 0 24px;font-size:14px;color:#A39E94;text-align:center;">Rate your experience and help other foodies discover great trucks.</p>
     <div style="text-align:center;margin-bottom:16px;">
-      <a href="https://curbchef.app/order/${order.id}" style="display:inline-block;background:#00F5D4;color:#0A0A0A;font-size:15px;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:999px;">Rate ${order.truck_name} ⭐</a>
+      <a href="https://app.curbchef.app/order/${order.id}" style="display:inline-block;background:#00F5D4;color:#0A0A0A;font-size:15px;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:999px;">Rate ${order.truck_name} ⭐</a>
     </div>
     <div style="text-align:center;">
-      <a href="https://curbchef.app/truck/${order.truck_id}" style="font-size:13px;color:#A39E94;text-decoration:none;">Reorder anytime →</a>
+      <a href="https://app.curbchef.app/truck/${order.truck_id}" style="font-size:13px;color:#A39E94;text-decoration:none;">Reorder anytime →</a>
     </div>
   `;
 

@@ -3,7 +3,7 @@ import Stripe from 'npm:stripe@14.21.0';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'), { apiVersion: '2024-04-10' });
 const PLATFORM_FEE_PERCENT = 0.12; // 12% platform fee
-const IS_TEST = Deno.env.get('STRIPE_SECRET_KEY')?.startsWith('sk_test_');
+const IS_TEST = /^(sk|rk)_test_/.test(Deno.env.get('STRIPE_SECRET_KEY') || '');
 
 Deno.serve(async (req) => {
   const base44 = createClientFromRequest(req);
@@ -16,6 +16,8 @@ Deno.serve(async (req) => {
   // Get the truck to find their Stripe account
   const truck = await base44.entities.FoodTruck.get(truck_id).catch(() => null);
   if (!truck) return Response.json({ error: 'Truck not found' }, { status: 200 });
+
+  if (truck.is_sample) return Response.json({ error: 'This is a demo truck, so it can\'t take orders.' }, { status: 200 });
 
   if (!truck.stripe_account_id || truck.stripe_onboarding_status !== 'payouts_enabled') {
     // Fallback: signal the frontend to create a pay-at-pickup order.

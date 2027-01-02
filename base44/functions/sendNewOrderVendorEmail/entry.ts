@@ -62,7 +62,7 @@ export default async function(req) {
       ${etaLine}
     </table>
     <div style="text-align:center;">
-      <a href="https://curbchef.app/vendor/orders" style="display:inline-block;background:#00F5D4;color:#0A0A0A;font-size:15px;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:999px;">Open Dashboard →</a>
+      <a href="https://app.curbchef.app/vendor/orders" style="display:inline-block;background:#00F5D4;color:#0A0A0A;font-size:15px;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:999px;">Open Dashboard →</a>
     </div>
   `;
 

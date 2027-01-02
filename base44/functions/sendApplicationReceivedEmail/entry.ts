@@ -43,11 +43,11 @@ export default async function(req) {
       <p style="margin:0 0 8px;font-size:14px;color:#A39E94;line-height:1.6;">
         Check out how successful trucks set up their CurbChef pages and get inspiration for yours.
       </p>
-      <a href="https://curbchef.app/explore" style="font-size:14px;color:#00F5D4;text-decoration:none;font-weight:700;">Browse top Houston trucks →</a>
+      <a href="https://app.curbchef.app/explore" style="font-size:14px;color:#00F5D4;text-decoration:none;font-weight:700;">Browse top Houston trucks →</a>
     </div>
     <p style="font-size:14px;color:#A39E94;margin:0 0 28px;line-height:1.6;">Have questions? Just reply to this email.<br><br>— Chad / CurbChef</p>
     <div style="text-align:center;">
-      <a href="https://curbchef.app/explore" style="display:inline-block;background:#00F5D4;color:#0A0A0A;font-size:15px;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:999px;">Explore CurbChef →</a>
+      <a href="https://app.curbchef.app/explore" style="display:inline-block;background:#00F5D4;color:#0A0A0A;font-size:15px;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:999px;">Explore CurbChef →</a>
     </div>
   `;
 

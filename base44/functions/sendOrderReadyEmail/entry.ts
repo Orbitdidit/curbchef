@@ -44,7 +44,7 @@ export default async function(req) {
     </table>
     <p style="margin:0 0 28px;font-size:14px;color:#A39E94;text-align:center;">Show your code at the window. See you at the curb! 🚶</p>
     <div style="text-align:center;">
-      <a href="https://curbchef.app/order/${order.id}" style="display:inline-block;background:#00F5D4;color:#0A0A0A;font-size:15px;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:999px;">Track Order →</a>
+      <a href="https://app.curbchef.app/order/${order.id}" style="display:inline-block;background:#00F5D4;color:#0A0A0A;font-size:15px;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:999px;">Track Order →</a>
     </div>
   `;
 

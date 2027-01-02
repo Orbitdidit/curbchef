@@ -108,7 +108,7 @@ Deno.serve(async (req) => {
     <tr><td style="padding:12px 16px;font-size:13px;color:#A39E94;">⏰ Pickup Time</td><td style="padding:12px 16px;font-size:13px;color:#F5F0E8;font-weight:600;text-align:right;">${vendorOrder.pickup_time || 'ASAP'}</td></tr>
   </table>
   <div style="text-align:center;">
-    <a href="https://curbchef.app/vendor/orders" style="display:inline-block;background:#00F5D4;color:#0A0A0A;font-size:15px;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:999px;">Open Dashboard →</a>
+    <a href="https://app.curbchef.app/vendor/orders" style="display:inline-block;background:#00F5D4;color:#0A0A0A;font-size:15px;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:999px;">Open Dashboard →</a>
   </div>
 </td></tr>
 <tr><td style="padding:20px 32px;border-top:1px solid #1E1E1E;background:#0d0d0d;">
@@ -181,7 +181,7 @@ Deno.serve(async (req) => {
   </table>
   <p style="font-size:13px;color:#A39E94;text-align:center;margin:0 0 24px;">Show your pickup code at the truck. The chef has been notified and is firing up. 🔥</p>
   <div style="text-align:center;">
-    <a href="https://curbchef.app/order/${order.id}" style="display:inline-block;background:#00F5D4;color:#0A0A0A;font-size:15px;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:999px;">Track Your Order →</a>
+    <a href="https://app.curbchef.app/order/${order.id}" style="display:inline-block;background:#00F5D4;color:#0A0A0A;font-size:15px;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:999px;">Track Your Order →</a>
   </div>
   <p style="text-align:center;margin:24px 0 0;font-size:13px;color:#6B665C;">The curb is the kitchen. — CurbChef</p>
 </td></tr>

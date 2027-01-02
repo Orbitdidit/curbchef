@@ -30,10 +30,10 @@ export default async function(req) {
   if (!truck.is_approved) return Response.json({ skipped: 'not approved' });
 
   const steps = [
-    ['1', 'Connect Stripe to receive payments', 'https://curbchef.app/vendor'],
-    ['2', 'Add your menu items', 'https://curbchef.app/vendor/menu'],
-    ['3', 'Upload truck photos', 'https://curbchef.app/vendor/profile'],
-    ['4', 'Go LIVE from your truck (free advertising!)', 'https://curbchef.app/vendor/go-live'],
+    ['1', 'Connect Stripe to receive payments', 'https://app.curbchef.app/vendor'],
+    ['2', 'Add your menu items', 'https://app.curbchef.app/vendor/menu'],
+    ['3', 'Upload truck photos', 'https://app.curbchef.app/vendor/profile'],
+    ['4', 'Go LIVE from your truck (free advertising!)', 'https://app.curbchef.app/vendor/go-live'],
   ];
 
   const stepsHtml = steps.map(([num, text, href]) => `
@@ -62,7 +62,7 @@ export default async function(req) {
     <div style="height:1px;background:#1E1E1E;margin:0 0 24px;"></div>
     <p style="font-size:14px;color:#A39E94;margin:0 0 28px;">Need help? Reply to this email anytime. Welcome to the family. 🚐💚<br><br>— Chad / CurbChef</p>
     <div style="text-align:center;">
-      <a href="https://curbchef.app/vendor" style="display:inline-block;background:#00F5D4;color:#0A0A0A;font-size:15px;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:999px;">Open Your Dashboard →</a>
+      <a href="https://app.curbchef.app/vendor" style="display:inline-block;background:#00F5D4;color:#0A0A0A;font-size:15px;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:999px;">Open Your Dashboard →</a>
     </div>
   `;
 

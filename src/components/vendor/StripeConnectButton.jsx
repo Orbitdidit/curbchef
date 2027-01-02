@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { CreditCard, CheckCircle, AlertCircle, ExternalLink, Loader2 } from 'lucide-react';
 
@@ -39,11 +39,30 @@ const STATUS_CONFIG = {
 
 export default function StripeConnectButton({ truck, onStatusUpdate }) {
   const [loading, setLoading] = useState(false);
+  const [isTest, setIsTest] = useState(false);
 
   const status = truck?.stripe_onboarding_status || 'not_connected';
   const config = STATUS_CONFIG[status] || STATUS_CONFIG.not_connected;
   const Icon = config.icon;
   const isFullyConnected = status === 'payouts_enabled';
+
+  // Ask Stripe for the real status on load and whenever the vendor comes back
+  // from the Stripe tab, so finished setups turn on without a manual refresh.
+  useEffect(() => {
+    if (!truck?.id) return;
+    let active = true;
+    const sync = async () => {
+      try {
+        const res = await base44.functions.invoke('stripeConnect', { action: 'check_status' });
+        if (!active || !res.data?.status) return;
+        setIsTest(!!res.data.is_test);
+        if (res.data.status !== status && onStatusUpdate) onStatusUpdate(res.data.status);
+      } catch { /* keep the last saved status */ }
+    };
+    sync();
+    window.addEventListener('focus', sync);
+    return () => { active = false; window.removeEventListener('focus', sync); };
+  }, [truck?.id, status]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleConnect = async () => {
     setLoading(true);
@@ -74,7 +93,7 @@ export default function StripeConnectButton({ truck, onStatusUpdate }) {
     <div className="p-4 rounded-2xl" style={{ background: 'var(--cc-bg-2)', border: '1px solid rgba(var(--cc-line-rgb),0.2)' }}>
       <div className="flex items-center gap-2 mb-3">
         <p className="text-[10px] font-bold tracking-widest" style={{ color: 'var(--cc-ink-dim)' }}>STRIPE PAYMENTS</p>
-        {truck?.is_test_payment !== false && (
+        {isTest && (
           <span className="text-[9px] font-black px-2 py-0.5 rounded-full" style={{ background: 'rgba(251,191,36,0.15)', color: 'var(--cc-amber)' }}>
             TEST MODE
           </span>
