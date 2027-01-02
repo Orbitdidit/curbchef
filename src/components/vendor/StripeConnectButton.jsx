@@ -62,7 +62,7 @@ export default function StripeConnectButton({ truck, onStatusUpdate }) {
     sync();
     window.addEventListener('focus', sync);
     return () => { active = false; window.removeEventListener('focus', sync); };
-  }, [truck?.id, status]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [truck?.id, status]);
 
   const handleConnect = async () => {
     setLoading(true);
