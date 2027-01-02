@@ -6,6 +6,7 @@ import { Search, Star, MapPin, Clock, LayoutGrid, List, AlignJustify, SlidersHor
 import { useUserLocation, distanceMiles, formatDist } from '@/lib/geoUtils';
 import AssistantFAB from '@/components/assistant/AssistantFAB';
 import TruckCard from '@/components/truck/BrowseTruckCard';
+import UnclaimedRail from '@/components/home/UnclaimedRail';
 
 const FILTERS = [
   { id:'all', label:'All'},
@@ -252,6 +253,7 @@ export default function Explore() {
                 </div>
               </div>
             )}
+            <div className="-mx-5"><UnclaimedRail /></div>
             <div>
               <SectionHeader title="Trending" emoji=""/>
               <div className={view ==='grid'?'grid grid-cols-2 gap-3': view ==='compact'?'':'flex flex-col gap-3'}>

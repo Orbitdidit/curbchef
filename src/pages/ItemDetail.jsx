@@ -65,7 +65,7 @@ export default function ItemDetail() {
       addItemToCart({
         item_id: item.id,
         name: item.name,
-        price: item.price + addOnTotal,
+        price: item.price,
         quantity: qty,
         image_url: item.image_url,
         add_ons: selectedAddOns,

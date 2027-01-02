@@ -45,6 +45,9 @@ function ApplicationCard({ app, onApprove, onReject, isPending }) {
                 <p className="font-display text-base" style={{ color: 'var(--cc-ink)' }}>{app.truck_name}</p>
                 <p className="text-xs mt-0.5" style={{ color: 'var(--cc-ink-dim)' }}>{app.owner_name} · {app.email}</p>
                 <p className="text-xs mt-0.5 capitalize" style={{ color: 'var(--cc-ink-dim)' }}>{app.cuisine_type?.replace('_', ' ')} · {app.city}</p>
+                {app.claim_truck_id && (
+                  <p className="text-xs font-black mt-1" style={{ color: 'var(--cc-amber)' }}>CLAIM · confirm they own this truck before approving</p>
+                )}
                 {app.vendor_type && (
                   <span className="text-[10px] font-black px-2 py-0.5 rounded-full mt-1 inline-block"
                     style={{ background: 'rgba(var(--cc-accent-rgb),0.08)', color: 'var(--cc-accent)', border: '1px solid rgba(var(--cc-accent-rgb),0.2)' }}>
@@ -214,7 +217,12 @@ export default function ApplicationsPanel() {
   const approveMutation = useMutation({
     mutationFn: async (app) => {
       // 1. Create FoodTruck — approved but NOT live yet (vendor turns it on)
-      const truck = await base44.entities.FoodTruck.create({
+      //    A claim takes over its existing listing instead of making a second truck.
+      const listing = app.claim_truck_id ? await base44.entities.FoodTruck.get(app.claim_truck_id).catch(() => null) : null;
+      const save = data => listing?.is_unclaimed
+        ? base44.entities.FoodTruck.update(listing.id, { ...data, is_unclaimed: false, description: listing.description || data.description })
+        : base44.entities.FoodTruck.create(data);
+      const saved = await save({
         name: app.truck_name,
         cuisine_type: app.cuisine_type || 'fusion',
         description: `${app.truck_name} — ${(app.cuisine_type || 'food').replace('_', ' ')} in ${app.city || 'Houston'}`,
@@ -243,6 +251,7 @@ export default function ApplicationsPanel() {
         commissary_info: app.commissary_info || '',
         event_authorization_info: app.event_authorization_info || '',
       });
+      const truck = { ...saved, id: listing?.is_unclaimed ? listing.id : saved.id };
 
       // 2. Create MenuItem records from onboarding menu
       const validItems = (app.menu_items || []).filter(m => m.name && m.price);

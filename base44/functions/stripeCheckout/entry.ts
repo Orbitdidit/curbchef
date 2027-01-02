@@ -2,7 +2,8 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 import Stripe from 'npm:stripe@14.21.0';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'), { apiVersion: '2024-04-10' });
-const PLATFORM_FEE_PERCENT = 0.12; // 12% platform fee
+const PLATFORM_FEE_PERCENT = 0.12; // 12% of food subtotal
+const SERVICE_FEE = 1.50;           // customer service fee, kept by CurbChef
 const IS_TEST = /^(sk|rk)_test_/.test(Deno.env.get('STRIPE_SECRET_KEY') || '');
 
 Deno.serve(async (req) => {
@@ -17,6 +18,7 @@ Deno.serve(async (req) => {
   const truck = await base44.entities.FoodTruck.get(truck_id).catch(() => null);
   if (!truck) return Response.json({ error: 'Truck not found' }, { status: 200 });
 
+  if (truck.is_unclaimed) return Response.json({ error: 'This truck isn\'t taking orders on CurbChef yet.' }, { status: 200 });
   if (truck.is_sample) return Response.json({ error: 'This is a demo truck, so it can\'t take orders.' }, { status: 200 });
 
   if (!truck.stripe_account_id || truck.stripe_onboarding_status !== 'payouts_enabled') {
@@ -77,8 +79,8 @@ Deno.serve(async (req) => {
   const safeTip = Math.max(0, Number(tip) || 0);
 
   const taxAmount = Number((subtotal * 0.0825).toFixed(2)); // 8.25% sales tax
-  const grossAmount = Number((subtotal + safeTip + 1.50 + taxAmount).toFixed(2));
-  const platformFeeAmount = Math.round(subtotal * PLATFORM_FEE_PERCENT * 100); // in cents
+  const grossAmount = Number((subtotal + safeTip + SERVICE_FEE + taxAmount).toFixed(2));
+  const platformFeeAmount = Math.round(subtotal * PLATFORM_FEE_PERCENT * 100) + Math.round(SERVICE_FEE * 100); // in cents
   const grossCents = Math.round(grossAmount * 100);
 
   // Build line items for Stripe from the verified items
@@ -108,7 +110,7 @@ Deno.serve(async (req) => {
     price_data: {
       currency: 'usd',
       product_data: { name: 'Service Fee' },
-      unit_amount: 150,
+      unit_amount: Math.round(SERVICE_FEE * 100),
     },
     quantity: 1,
   });
@@ -147,7 +149,7 @@ Deno.serve(async (req) => {
     });
 
     // Pre-create the order record in "pending_payment" status
-    const vendorNetAmount = grossAmount - (platformFeeAmount / 100);
+    const vendorNetAmount = Number((grossAmount - platformFeeAmount / 100).toFixed(2));
     const order = await base44.asServiceRole.entities.Order.create({
       truck_id,
       truck_name: truck.name,
@@ -172,6 +174,12 @@ Deno.serve(async (req) => {
 
     return Response.json({ checkout_url: session.url, session_id: session.id, order_id: order.id, is_test: IS_TEST });
   } catch (err) {
+    // The saved Stripe account doesn't exist for this key (for example it was made in
+    // test mode). Clear it so the vendor is asked to reconnect.
+    if (/No such destination/i.test(err?.message || '')) {
+      await base44.asServiceRole.entities.FoodTruck.update(truck_id, { stripe_account_id: null, stripe_onboarding_status: 'not_connected' });
+      return Response.json({ error: 'Vendor payment not set up', truck_not_connected: true }, { status: 200 });
+    }
     // Return 200 so the SDK surfaces our message instead of a generic 500 throw
     return Response.json({ error: err.message || 'Checkout failed' }, { status: 200 });
   }

@@ -55,7 +55,7 @@ export function coachLines(step, { truck, menuItems = [] }) {
       return {
         lines: [
           `Menu's looking hungry. Let's make sure you get paid.`,
-          `Connect Stripe and payouts land in your bank account. You keep 88% of every order.`,
+          `Connect Stripe and payouts land in your bank account. You keep 88% of your food sales, plus every tip.`,
         ],
         why: 'You can finish this later, but you can\'t take orders until Stripe is connected.',
       };

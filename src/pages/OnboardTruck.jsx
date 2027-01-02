@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, MapPin, Upload, Plus, Trash2, Check, Flame, Truck } from 'lucide-react';
@@ -43,6 +43,19 @@ export default function OnboardTruck() {
   });
 
   const set = (key, val) => setForm(f => ({ ...f, [key]: val }));
+
+  // /onboard-truck?claim=<id> : the owner of a listed truck is claiming their page.
+  const [claiming, setClaiming] = useState(null);
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('claim');
+    if (!id) return;
+    base44.entities.FoodTruck.get(id).then(t => {
+      if (!t?.is_unclaimed) return;
+      setClaiming(t);
+      setForm(f => ({ ...f, claim_truck_id: t.id, truck_name: f.truck_name || t.name, city: t.city || f.city,
+        cuisine_type: f.cuisine_type || (CUISINES.includes(t.cuisine_type) ? t.cuisine_type : 'other') }));
+    }).catch(() => {});
+  }, []);
 
   const [uploads, setUploads] = useState({});
   const [locating, setLocating] = useState(false);
@@ -183,6 +196,13 @@ export default function OnboardTruck() {
       </div>
 
       <div className="px-5 pt-6 pb-40">
+
+        {claiming && step < 2 && (
+          <div className="p-4 rounded-2xl mb-6" style={{ background: 'var(--cc-d-mint)', color: '#0C0D0E' }}>
+            <p className="font-display text-xl">Claiming {claiming.name}</p>
+            <p className="text-sm mt-1">Finish this form and we'll check that you own it. Then the page is yours to run.</p>
+          </div>
+        )}
 
         {/* STEP 0 — Vendor Type */}
         {step === 0 && (

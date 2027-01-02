@@ -58,7 +58,7 @@ export default function AdminDashboard() {
 
   const approveAllPending = useMutation({
     mutationFn: async () => {
-      const pending = trucks.filter(t => !t.is_approved);
+      const pending = trucks.filter(t => !t.is_approved && !t.is_unclaimed);
       await Promise.all(pending.map(t => base44.entities.FoodTruck.update(t.id, { is_approved: true, launch_ready_override: true, launch_ready: true, status: 'open' })));
     },
     onSuccess: () => {
@@ -138,7 +138,7 @@ export default function AdminDashboard() {
     );
   }
 
-  const pendingTrucks = trucks.filter(t => !t.is_approved);
+  const pendingTrucks = trucks.filter(t => !t.is_approved && !t.is_unclaimed);
   const totalRevenue = orders.reduce((s, o) => s + (o.total || 0), 0);
   const liveTrucks = trucks.filter(t => t.is_live).length;
 

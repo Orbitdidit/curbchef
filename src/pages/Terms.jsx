@@ -13,7 +13,7 @@ const SECTIONS = [
   },
   {
     title: '3. Orders & Payments',
-    body: `All payments are processed securely through Stripe. When you place an order, you authorize the charge. Refunds are handled on a case-by-case basis. CurbChef collects a 12% platform fee from vendors on each transaction. Customers are charged the listed price plus applicable taxes.`,
+    body: `All payments are processed securely through Stripe. When you place an order, you authorize the charge. Refunds are handled on a case-by-case basis. CurbChef collects a 12% platform fee from vendors on the food subtotal of each order. Customers are charged the listed price, a $1.50 service fee that goes to CurbChef, applicable taxes, and any tip they add.`,
   },
   {
     title: '4. Vendor Responsibilities',

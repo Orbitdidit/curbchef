@@ -36,7 +36,7 @@ export default function OnboardingStep5Payments({ truck }) {
           </div>
           <div>
             <p className="font-bold text-sm" style={{ color: 'var(--cc-ink)' }}>CurbChef takes 12%</p>
-            <p className="text-xs" style={{ color: 'var(--cc-ink-dim)' }}>You keep 88% of every order.</p>
+            <p className="text-xs" style={{ color: 'var(--cc-ink-dim)' }}>You keep 88% of your food sales, plus every tip.</p>
           </div>
         </div>
       </div>

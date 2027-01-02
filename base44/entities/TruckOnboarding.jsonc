@@ -153,6 +153,10 @@
     "admin_notes": {
       "type": "string",
       "description": "Internal admin notes on verification"
+    },
+    "claim_truck_id": {
+      "type": "string",
+      "description": "FoodTruck id of the unclaimed listing this application claims"
     }
   },
   "required": [

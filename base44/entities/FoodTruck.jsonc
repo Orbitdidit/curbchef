@@ -27,7 +27,8 @@
         "cajun-fusion",
         "grilled-fusion",
         "mediterranean",
-        "fusion-sliders"
+        "fusion-sliders",
+        "comfort_food"
       ]
     },
     "vendor_type": {
@@ -76,7 +77,7 @@
     },
     "owner_id_url": {
       "type": "string",
-      "description": "Owner government ID document URL \u2014 admin-visible only"
+      "description": "Owner government ID document URL — admin-visible only"
     },
     "health_permit_status": {
       "type": "string",
@@ -191,7 +192,7 @@
     "is_sample": {
       "type": "boolean",
       "default": false,
-      "description": "True for demo/example trucks \u2014 exclude from analytics and live/nearby feeds"
+      "description": "True for demo/example trucks — exclude from analytics and live/nearby feeds"
     },
     "launch_ready": {
       "type": "boolean",
@@ -245,7 +246,7 @@
     },
     "processed_session_id": {
       "type": "string",
-      "description": "Last Stripe checkout session id processed for a token pack purchase \u2014 used for webhook idempotency"
+      "description": "Last Stripe checkout session id processed for a token pack purchase — used for webhook idempotency"
     },
     "vendor_plan": {
       "type": "string",
@@ -280,7 +281,7 @@
     },
     "delivery_eta": {
       "type": "string",
-      "default": "25\u201340"
+      "default": "25–40"
     },
     "drop_tokens": {
       "type": "number",
@@ -343,6 +344,15 @@
         "guest"
       ],
       "description": "How often the truck is at the park"
+    },
+    "is_unclaimed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Real truck listed from public info that has not joined yet. No ordering. Cleared when the owner's claim is approved."
+    },
+    "website_url": {
+      "type": "string",
+      "description": "The truck's own public website or social page"
     }
   },
   "required": [
@@ -374,6 +384,9 @@
           "user_condition": {
             "role": "admin"
           }
+        },
+        {
+          "data.is_unclaimed": true
         }
       ]
     },

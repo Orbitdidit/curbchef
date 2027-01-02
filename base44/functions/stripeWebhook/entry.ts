@@ -72,7 +72,7 @@ Deno.serve(async (req) => {
         const vendorTrucks = await base44.asServiceRole.entities.FoodTruck.filter({ id: vendorOrder.truck_id });
         const vendorTruck = vendorTrucks[0];
         if (vendorTruck?.owner_email) {
-          // Use the exact amounts stored on the Order (fee = 12% of subtotal, computed at checkout)
+          // Use the exact amounts stored on the Order (fee = 12% of subtotal + service fee, computed at checkout)
           const platformFee = vendorOrder.platform_fee_amount || 0;
           const vendorNet = vendorOrder.vendor_net_amount || 0;
           const itemsHtml = (vendorOrder.items || []).map(item =>

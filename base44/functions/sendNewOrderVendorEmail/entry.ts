@@ -25,8 +25,8 @@ export default async function(req) {
   const order = escapeData(stored.order);
   const ownerEmail = recipient(stored.truck.owner_email);
 
-  const platformFee = (order.total || 0) * 0.12;
-  const vendorNet = (order.total || 0) - platformFee;
+  // Card orders store the exact split. Pay-at-pickup orders have no fee: the truck collects it all.
+  const vendorNet = order.vendor_net_amount ?? (order.total || 0);
 
   const itemsHtml = (order.items || []).map(item =>
     `<tr>

@@ -15,6 +15,7 @@ import { useFollow } from '@/hooks/useFollow';
 import { useToast } from '@/components/ui/use-toast';
 import { useUserLocation, distanceMiles } from '@/lib/geoUtils';
 import DemoBadge from '@/components/shared/DemoBadge';
+import UnclaimedProfile from '@/components/truck/UnclaimedProfile';
 
 const TABS = ['Menu','Specials','Clips'];
 
@@ -65,19 +66,6 @@ export default function TruckProfile() {
   const handleAddToCart = (e, item) => {
     e.preventDefault();
     e.stopPropagation();
-    if (truck?.is_sample) {
-      toast({
-        title: 'This is a demo truck!',
-        description: 'Sign up your real food truck to start receiving orders.',
-        duration: 4000,
-        action: (
-          <a href="/onboard-truck" className="text-xs font-black underline" style={{ color: 'var(--cc-accent-2)' }}>
-            Onboard My Truck →
-          </a>
-        ),
-      });
-      return;
-    }
     addToCart({ ...item, item_id: item.id, quantity: 1 }, id, truck?.name);
     toast({ title: `${item.name} added`, description: `$${item.price?.toFixed(2)}`, duration: 1500 });
   };
@@ -103,6 +91,8 @@ export default function TruckProfile() {
       </div>
     );
   }
+
+  if (truck.is_unclaimed) return <UnclaimedProfile truck={truck} isFollowing={isFollowing} onFollow={toggleFollow} isPending={isPending} />;
 
   const isOpen = truck.status === 'open';
 
@@ -176,8 +166,8 @@ export default function TruckProfile() {
       <div className="cc-paper cc-profile-info mx-4 -mt-4 relative z-10 rounded-3xl p-5 mb-4">
 
         {truck.is_sample && (
-          <p className="mb-3 text-xs rounded-md px-3 py-2" style={{ background: 'rgba(242,186,98,0.12)', color: '#F2BA62', border: '1px solid rgba(242,186,98,0.3)' }}>
-            Demo truck. This is an example page showing what a finished CurbChef truck profile looks like.
+          <p className="mb-3 text-xs rounded-md px-3 py-2" style={{ background: 'rgba(242,186,98,0.12)', color: 'var(--cc-d-paper-accent)', border: '1px solid rgba(156,51,6,0.3)' }}>
+            Demo truck. It isn't a real business. Add food to your bag to try a practice order, nothing is charged.
           </p>
         )}
         {/* Name + Follow */}
@@ -409,7 +399,7 @@ export default function TruckProfile() {
       {/* ── STICKY ORDER CTA ── */}
       <div className="fixed bottom-0 left-0 right-0 z-50 flex justify-center px-5 pb-6 pt-3"
         style={{ background: 'linear-gradient(180deg, transparent 0%, rgba(13,21,23,0.98) 40%)' }}>
-        {truck.is_sample ? (
+        {truck.is_sample && totalCartCount === 0 ? (
           <a href="/onboard-truck" className="w-full max-w-lg">
             <button className="w-full flex items-center justify-center gap-2.5 py-4 rounded-full font-display text-base transition-all active:scale-95"
               style={{ background: 'linear-gradient(135deg,var(--cc-amber),#f59e0b)', color:'#1a0f00', boxShadow:'0 0 24px rgba(251,191,36,0.4)' }}>
@@ -427,7 +417,7 @@ export default function TruckProfile() {
                 boxShadow: 'none',
               }}>
               <ShoppingBag className="w-5 h-5" />
-              <span className="flex-1 text-center">{isOpen ? (totalCartCount > 0 ? 'View your bag' : 'View cart') : 'Truck is closed'}</span>
+              <span className="flex-1 text-center">{truck.is_sample ? 'Try a practice order' : isOpen ? (totalCartCount > 0 ? 'View your bag' : 'View cart') : 'Truck is closed'}</span>
               {isOpen && totalCartCount > 0 && (
                 <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black"
                   style={{ background: 'rgba(0,56,38,0.35)' }}>

@@ -9,7 +9,7 @@ const FAQS = [
   { q: 'My order is wrong / I didn\'t receive my food.', a: 'We\'re sorry! Email support@curbchef.com with your order number and we\'ll make it right within 24 hours.' },
   { q: 'How do I become a vendor?', a: 'Apply at curbchef.app/onboard-truck. Our team reviews applications within 24 hours. Once approved, connect Stripe and you\'re ready to accept orders.' },
   { q: 'What does CurbChef charge vendors?', a: 'CurbChef charges a 12% platform fee per order. There are no monthly fees, no setup costs, and no hidden charges.' },
-  { q: 'How do vendor payouts work?', a: 'Payouts are processed through Stripe Connect. Vendors receive their net earnings (order total minus 12% platform fee) directly to their bank account, typically within 2 business days.' },
+  { q: 'How do vendor payouts work?', a: 'Payouts are processed through Stripe Connect. Vendors receive their net earnings (food sales minus the 12% platform fee, plus tips) directly to their bank account, typically within 2 business days.' },
   { q: 'I see the wrong address for my truck.', a: 'You can update your truck\'s address from the Vendor Dashboard → Edit Profile. GPS coordinates can be updated from your mobile device.' },
   { q: 'How do I delete my account?', a: 'Go to Profile → Delete My Account. Your data will be permanently removed within 30 days per our Privacy Policy.' },
 ];

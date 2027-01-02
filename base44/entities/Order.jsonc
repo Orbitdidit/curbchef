@@ -125,7 +125,8 @@
       "type": "string",
       "enum": [
         "card",
-        "apple_pay"
+        "apple_pay",
+        "pay_at_pickup"
       ],
       "default": "card"
     },

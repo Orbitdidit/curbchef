@@ -13,6 +13,7 @@ import AssistantHomeCard from '@/components/assistant/AssistantHomeCard';
 import HomeRewardsStrip from '@/components/home/HomeRewardsStrip';
 import TruckParksRail from '@/components/home/TruckParksRail';
 import DiscoveryExtras from '@/components/home/DiscoveryExtras';
+import UnclaimedRail from '@/components/home/UnclaimedRail';
 import { uniqueByName } from '@/lib/uniqueByName';
 import CraveTeaser from '@/components/home/CraveTeaser';
 
@@ -29,6 +30,7 @@ export default function DiscoveryFeed({ user, trucks, filteredTrucks, liveTrucks
         <div className="flex items-center justify-between px-5 mb-4"><div><p className="text-[10px] font-mono text-discovery-amber uppercase tracking-widest mb-1">Behind the window</p><h2 className="font-heading text-xl font-extrabold tracking-tight flex gap-2 items-center"><Radio className="w-4 h-4 text-discovery-orange" />Live & featured</h2></div><Link to="/live" className="text-xs font-bold text-discovery-muted min-h-11 flex items-center gap-1">Watch all <ArrowUpRight className="w-4 h-4" /></Link></div>
         <LiveCarousel trucks={liveTrucks} />
       </section>
+      <UnclaimedRail />
       <CurbDropsBand />
       <FiveDollarSpecials trucks={trucks} />
       <FoodMoodRail />

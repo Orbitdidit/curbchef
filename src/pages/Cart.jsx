@@ -17,6 +17,7 @@ export default function Cart() {
   const [customTip, setCustomTip] = useState('');
   const [pickupMode, setPickupMode] = useState('asap');
   const [placing, setPlacing] = useState(false);
+  const [practiced, setPracticed] = useState('');
 
   useEffect(() => subscribe(() => setCart(getCart())), []);
 
@@ -35,11 +36,9 @@ export default function Cart() {
 
   const handlePlace = async () => {
     if (truck?.is_sample) {
-      toast({
-        title: 'This is a demo truck!',
-        description: 'Sign up your real food truck to start receiving orders.',
-        duration: 4000,
-      });
+      // Practice run: nothing is charged, sent or saved.
+      setPracticed(cart.truckName);
+      clearCart();
       return;
     }
     setPlacing(true);
@@ -91,7 +90,7 @@ export default function Cart() {
           status: 'placed',
           pickup_time: pickupMode === 'asap'?'ASAP':'Scheduled',
           pickup_code: code,
-          payment_method: 'card',
+          payment_method: 'pay_at_pickup',
           is_test_payment: false,
         });
         clearCart();
@@ -114,6 +113,18 @@ export default function Cart() {
       setPlacing(false);
     }
   };
+
+  if (practiced) {
+    return (
+      <div className="cc-discovery min-h-screen flex flex-col items-center justify-center px-8 text-center bg-discovery-bg">
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: 'var(--cc-d-amber)' }}>Practice order · no charge</p>
+        <h1 className="font-display text-5xl mt-3">That's how<br /><span className="cc-glow">easy it is</span></h1>
+        <p className="text-sm text-discovery-muted mt-4 max-w-xs">{practiced} is a demo truck, so nothing was charged or sent. On a real truck you'd have a pickup code right now.</p>
+        <Link to="/explore" className="cc-action px-7 mt-7 inline-flex items-center">Find real trucks</Link>
+        <a href="/onboard-truck" className="text-sm font-bold mt-4 min-h-11 inline-flex items-center" style={{ color: 'var(--cc-d-mint)' }}>Own a truck? Sign up</a>
+      </div>
+    );
+  }
 
   if (!cart.items?.length) {
     return (
@@ -182,7 +193,7 @@ export default function Cart() {
                   <p className="text-xs mt-0.5" style={{ color: 'var(--cc-ink-muted)' }}>Qty: {item.quantity}</p>
                 </div>
                 <span className="font-display text-sm" style={{ color: 'var(--cc-cream)' }}>
-                  ${(item.price * item.quantity).toFixed(2)}
+                  ${((item.price + (item.add_ons || []).reduce((s, a) => s + (a.price || 0), 0)) * item.quantity).toFixed(2)}
                 </span>
               </div>
             ))}
@@ -249,7 +260,7 @@ export default function Cart() {
             <span className="font-display text-lg" style={{ color: 'var(--cc-accent-2)' }}>${total.toFixed(2)}</span>
           </div>
         </div>
-        <p className="text-center text-[10px] mb-6" style={{ color: 'var(--cc-ink-muted)' }}>Secure payment via Stripe · Tax included</p>
+        <p className="text-center text-[10px] mb-6" style={{ color: 'var(--cc-ink-muted)' }}>{truck?.is_sample ? 'Demo truck · practice order, nothing is charged' : 'Secure payment via Stripe · Tax included'}</p>
       </div>
 
       {/* Sticky CTA */}
@@ -266,7 +277,7 @@ export default function Cart() {
           {placing ? (
             <><div className="w-5 h-5 border-2 border-t-transparent rounded-full animate-spin" style={{ borderColor: 'var(--cc-black) transparent transparent transparent' }} /> Processing...</>
           ) : (
-            <><ExternalLink className="w-5 h-5" /> Pay ${total.toFixed(2)} via Stripe</>
+            truck?.is_sample ? <>Place practice order</> : <><ExternalLink className="w-5 h-5" /> Pay ${total.toFixed(2)} via Stripe</>
           )}
         </button>
       </div>

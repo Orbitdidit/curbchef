@@ -72,6 +72,9 @@ function OrderCard({ order, advance }) {
         ))}
       </div>
 
+      {order.payment_method === 'pay_at_pickup' && (
+        <p className="text-xs font-black px-3 py-2 rounded-xl mb-2" style={{ background: 'rgba(251,191,36,0.15)', color: 'var(--cc-amber)' }}>NOT PAID YET · collect ${(order.total || 0).toFixed(2)} at pickup</p>
+      )}
       {order.status === 'preparing' && <ReadySoonButtons order={order} />}
       <button
         onClick={() => advance.mutate(order)}
