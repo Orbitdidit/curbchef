@@ -190,11 +190,11 @@
   --cc-d-line: #26292D;
   --cc-d-orange: #FF5B1F;
   --cc-d-amber: #F2BA62;
-  --cc-d-paper: #F4F0E7;
-  --cc-d-card: #FFFCF5;
+  --cc-d-paper: #E3D5BC; /* kraft-paper tan */
+  --cc-d-card: #F1E7D3;
   --cc-d-dark: #0C0D0E;
-  --cc-d-paper-muted: #625D54;
-  --cc-d-paper-accent: #C2410C;
+  --cc-d-paper-muted: #4F493F;
+  --cc-d-paper-accent: #9C3306;
   --cc-d-status: #78FFC9;
   --cc-d-mint: #78FFC9;
   --cc-d-mint-rgb: 120,255,201;
@@ -211,12 +211,14 @@
   color: var(--cc-d-ink);
 }
 .cc-paper {
-  --cc-bg-0: var(--cc-d-paper); --cc-bg-1: var(--cc-d-card); --cc-bg-2: var(--cc-d-card); --cc-bg-3: #E6DFD2;
-  --cc-surface: var(--cc-d-card); --cc-surface-2: #E6DFD2; --cc-surface-3: #E6DFD2;
+  --cc-bg-0: var(--cc-d-paper); --cc-bg-1: var(--cc-d-card); --cc-bg-2: var(--cc-d-card); --cc-bg-3: #D3C4A8;
+  --cc-surface: var(--cc-d-card); --cc-surface-2: #D3C4A8; --cc-surface-3: #D3C4A8;
   --cc-ink: var(--cc-d-dark); --cc-cream: var(--cc-d-dark);
   --cc-ink-dim: var(--cc-d-paper-muted); --cc-ink-muted: var(--cc-d-paper-muted); --cc-ink-faint: var(--cc-d-paper-muted);
   --cc-accent: var(--cc-d-paper-accent); --cc-accent-2: var(--cc-d-paper-accent); --cc-accent-3: var(--cc-d-paper-accent);
   --cc-accent-deep: var(--cc-d-card); --cc-black: var(--cc-d-card);
+  --cc-cream-card: var(--cc-d-card); --cc-cream-2: var(--cc-d-card);
+  --cc-on-cream-muted: var(--cc-d-paper-muted); --cc-teal-on-cream: #0A5C40;
   background: var(--cc-d-paper); color: var(--cc-d-dark);
 }
 .cc-discovery .font-display:not(.cc-editorial) { font-family: 'Anton', 'Bebas Neue', sans-serif; font-weight: 400; letter-spacing: .005em; text-transform: uppercase; line-height: .95; }

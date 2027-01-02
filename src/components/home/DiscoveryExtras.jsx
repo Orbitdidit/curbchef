@@ -20,7 +20,7 @@ export default function DiscoveryExtras({ trucks }) {
         <PromoCard variant={1} />
       </div>
       <ExperiencesTeaser />
-      <section className="cc-paper py-6" aria-label="What's happening">
+      <section className="cc-paper rounded-3xl py-7" aria-label="What's happening">
         <ActivityFeed trucks={trucks} />
       </section>
     </div>
