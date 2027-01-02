@@ -399,7 +399,7 @@ export default function TruckProfile() {
       {/* ── STICKY ORDER CTA ── */}
       <div className="fixed bottom-0 left-0 right-0 z-50 flex justify-center px-5 pb-6 pt-3"
         style={{ background: 'linear-gradient(180deg, transparent 0%, rgba(13,21,23,0.98) 40%)' }}>
-        {truck.is_sample && totalCartCount === 0 ? (
+        {truck.is_sample && (totalCartCount === 0 || cartState.truckId !== id) ? (
           <a href="/onboard-truck" className="w-full max-w-lg">
             <button className="w-full flex items-center justify-center gap-2.5 py-4 rounded-full font-display text-base transition-all active:scale-95"
               style={{ background: 'linear-gradient(135deg,var(--cc-amber),#f59e0b)', color:'#1a0f00', boxShadow:'0 0 24px rgba(251,191,36,0.4)' }}>
