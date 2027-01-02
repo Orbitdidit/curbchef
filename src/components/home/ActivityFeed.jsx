@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Flame, Star, UserPlus, ShoppingBag } from 'lucide-react';
+import { Flame, Star, ShoppingBag } from 'lucide-react';
 
 import { uniqueByName } from '@/lib/uniqueByName';
 
 // Generates a contextual activity feed from real app data
-export default function ActivityFeed({ trucks, orders = [] }) {
+export default function ActivityFeed({ trucks }) {
   // One row per truck: live beats open. Demo trucks never show up as real activity.
   const real = uniqueByName(trucks.filter(t => !t.is_sample).sort((a, b) => Number(!!b.is_live) - Number(!!a.is_live)));
   const liveTrucks = real.filter(t => t.is_live).slice(0, 2);
@@ -38,14 +38,14 @@ export default function ActivityFeed({ trucks, orders = [] }) {
   });
 
   if (real.length > 0) {
-    const top = real.filter(t => !liveTrucks.includes(t) && !openTrucks.slice(0, 2).includes(t)).sort((a, b) => (b.rating || 0) - (a.rating || 0))[0];
+    const top = real.filter(t => t.total_orders > 0 && !liveTrucks.includes(t) && !openTrucks.slice(0, 2).includes(t)).sort((a, b) => (b.rating || 0) - (a.rating || 0))[0];
     if (top) events.push({
       id: `top-${top.id}`,
       icon: Star,
       iconColor:'var(--cc-d-paper-accent)',
       iconBg:'rgba(251,191,36,0.1)',
-      text: <><span style={{ color:'var(--cc-on-cream)', fontWeight: 700 }}>{top.name}</span> is top rated</>,
-      sub: `Rated ${top.rating?.toFixed(1) ||'5.0'} · ${top.total_orders || 0}+ orders`,
+      text: <><span style={{ color:'var(--cc-on-cream)', fontWeight: 700 }}>{top.name}</span> is a crowd favorite</>,
+      sub: `Rated ${top.rating?.toFixed(1) ||'5.0'} · ${top.total_orders} orders`,
       href: `/truck/${top.id}`,
     });
   }
