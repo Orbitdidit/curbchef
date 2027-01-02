@@ -91,11 +91,6 @@
       "type": "boolean",
       "default": true
     },
-    "is_sample": {
-      "type": "boolean",
-      "default": false,
-      "description": "Demo park for vendor onboarding"
-    },
     "total_trucks": {
       "type": "number",
       "default": 0,
@@ -104,6 +99,11 @@
     "avg_rating": {
       "type": "number",
       "description": "Calculated from member trucks"
+    },
+    "is_demo": {
+      "type": "boolean",
+      "default": false,
+      "description": "True for fictional demo records. Named is_demo because Base44 reserves is_sample and always returns false for it."
     }
   },
   "required": [

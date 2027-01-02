@@ -189,11 +189,6 @@
       "type": "boolean",
       "default": false
     },
-    "is_sample": {
-      "type": "boolean",
-      "default": false,
-      "description": "True for demo/example trucks — exclude from analytics and live/nearby feeds"
-    },
     "launch_ready": {
       "type": "boolean",
       "default": false,
@@ -353,6 +348,11 @@
     "website_url": {
       "type": "string",
       "description": "The truck's own public website or social page"
+    },
+    "is_demo": {
+      "type": "boolean",
+      "default": false,
+      "description": "True for fictional demo records. Named is_demo because Base44 reserves is_sample and always returns false for it."
     }
   },
   "required": [

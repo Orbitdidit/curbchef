@@ -35,7 +35,7 @@ export default function Cart() {
   const total = subtotal + serviceFee + taxAmt + tipAmt;
 
   const handlePlace = async () => {
-    if (truck?.is_sample) {
+    if (truck?.is_demo) {
       // Practice run: nothing is charged, sent or saved.
       setPracticed(cart.truckName);
       clearCart();
@@ -260,7 +260,7 @@ export default function Cart() {
             <span className="font-display text-lg" style={{ color: 'var(--cc-accent-2)' }}>${total.toFixed(2)}</span>
           </div>
         </div>
-        <p className="text-center text-[10px] mb-6" style={{ color: 'var(--cc-ink-muted)' }}>{truck?.is_sample ? 'Demo truck · practice order, nothing is charged' : 'Secure payment via Stripe · Tax included'}</p>
+        <p className="text-center text-[10px] mb-6" style={{ color: 'var(--cc-ink-muted)' }}>{truck?.is_demo ? 'Demo truck · practice order, nothing is charged' : 'Secure payment via Stripe · Tax included'}</p>
       </div>
 
       {/* Sticky CTA */}
@@ -277,7 +277,7 @@ export default function Cart() {
           {placing ? (
             <><div className="w-5 h-5 border-2 border-t-transparent rounded-full animate-spin" style={{ borderColor: 'var(--cc-black) transparent transparent transparent' }} /> Processing...</>
           ) : (
-            truck?.is_sample ? <>Place practice order</> : <><ExternalLink className="w-5 h-5" /> Pay ${total.toFixed(2)} via Stripe</>
+            truck?.is_demo ? <>Place practice order</> : <><ExternalLink className="w-5 h-5" /> Pay ${total.toFixed(2)} via Stripe</>
           )}
         </button>
       </div>

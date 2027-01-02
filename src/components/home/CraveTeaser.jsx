@@ -19,8 +19,8 @@ export default function CraveTeaser({ trucks = [] }) {
     const byId = new Map(trucks.map(t => [t.id, t]));
     const seen = new Set();
     const ok = items.filter(i => i.image_url && byId.has(i.truck_id) && !seen.has(i.image_url) && seen.add(i.image_url));
-    const real = ok.filter(i => !byId.get(i.truck_id).is_sample);
-    return [...real, ...ok.filter(i => byId.get(i.truck_id).is_sample)].slice(0, 3);
+    const real = ok.filter(i => !byId.get(i.truck_id).is_demo);
+    return [...real, ...ok.filter(i => byId.get(i.truck_id).is_demo)].slice(0, 3);
   }, [items, trucks]);
 
   if (stack.length < 2) return null;

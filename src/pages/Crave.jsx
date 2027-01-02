@@ -53,8 +53,8 @@ function useDeck(userId) {
       .map(i => ({ ...i, truck: trucks.get(i.truck_id) }));
     const fresh = usable.filter(i => !seen.has(i.id));
     // Real trucks first, then demos, each shuffled so every visit feels new.
-    const real = shuffle(fresh.filter(i => !i.truck.is_sample));
-    const demo = shuffle(fresh.filter(i => i.truck.is_sample));
+    const real = shuffle(fresh.filter(i => !i.truck.is_demo));
+    const demo = shuffle(fresh.filter(i => i.truck.is_demo));
     // Avoid the same photo twice in a row (seed data reuses images).
     const out = [];
     for (const card of [...real, ...demo]) {
@@ -111,7 +111,7 @@ function Card({ card, top, offset, dragging, exitDir }) {
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">
             <p className="font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: 'rgba(244,243,239,.75)' }}>
-              {t.name}{t.is_sample && <DemoBadge />}
+              {t.name}{t.is_demo && <DemoBadge />}
             </p>
             <h2 className="font-display text-[2.2rem] mt-1 text-discovery-ink">{card.name}</h2>
           </div>

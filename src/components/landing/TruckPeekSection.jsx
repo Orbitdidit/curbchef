@@ -39,7 +39,7 @@ export default function TruckPeekSection({ onJoinWaitlist }) {
     queryKey: ['landing-peek-trucks'],
     queryFn: () => base44.entities.FoodTruck.list('-rating', 8),
     select: data => data
-      .filter(t => t.is_sample || t.is_approved)
+      .filter(t => t.is_demo || t.is_approved)
       .slice(0, 5),
   });
 

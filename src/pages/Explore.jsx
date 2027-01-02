@@ -51,7 +51,7 @@ export default function Explore() {
   const { data: trucks = [], isLoading } = useQuery({
     queryKey: ['trucks-explore'],
     queryFn: () => base44.entities.FoodTruck.filter({ is_approved: true }),
-    select: (data) => data.filter(t => t.status ==='open'|| t.is_sample),
+    select: (data) => data.filter(t => t.status ==='open'|| t.is_demo),
   });
 
   const { data: parks = [] } = useQuery({

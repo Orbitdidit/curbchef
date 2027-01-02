@@ -52,7 +52,7 @@ function SmallTruckCard({ truck, userLat, userLng }) {
 
         {/* Info */}
         <div className="px-3 pt-2 pb-3">
-          <p className="font-heading font-extrabold text-base leading-snug line-clamp-2 min-h-11" style={{ color: 'var(--cc-cream)', letterSpacing: '-0.01em' }}>{truck.name}{truck.is_sample && <DemoBadge />}</p>
+          <p className="font-heading font-extrabold text-base leading-snug line-clamp-2 min-h-11" style={{ color: 'var(--cc-cream)', letterSpacing: '-0.01em' }}>{truck.name}{truck.is_demo && <DemoBadge />}</p>
           <div className="flex items-center justify-between mt-1.5">
             <div className="flex items-center gap-0.5">
               <Star className="w-3 h-3" style={{ fill: 'var(--cc-yellow)', color: 'var(--cc-yellow)' }} />

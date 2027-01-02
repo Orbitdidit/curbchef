@@ -19,7 +19,7 @@ Deno.serve(async (req) => {
   if (!truck) return Response.json({ error: 'Truck not found' }, { status: 200 });
 
   if (truck.is_unclaimed) return Response.json({ error: 'This truck isn\'t taking orders on CurbChef yet.' }, { status: 200 });
-  if (truck.is_sample) return Response.json({ error: 'This is a demo truck, so it can\'t take orders.' }, { status: 200 });
+  if (truck.is_demo) return Response.json({ error: 'This is a demo truck, so it can\'t take orders.' }, { status: 200 });
 
   if (!truck.stripe_account_id || truck.stripe_onboarding_status !== 'payouts_enabled') {
     // Fallback: signal the frontend to create a pay-at-pickup order.

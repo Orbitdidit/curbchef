@@ -189,7 +189,7 @@ export default function AdminParksPanel() {
                 <div className="flex items-center gap-2 mt-0.5">
                   {park.is_featured && <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(0,245,212,0.1)', color: 'var(--cc-accent-2)' }}>FEATURED</span>}
                   {!park.is_active && <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(var(--cc-warm-red-rgb),0.1)', color: 'var(--cc-warm-red)' }}>INACTIVE</span>}
-                  {park.is_sample && <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(251,191,36,0.1)', color: 'var(--cc-amber)' }}>DEMO</span>}
+                  {park.is_demo && <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(251,191,36,0.1)', color: 'var(--cc-amber)' }}>DEMO</span>}
                 </div>
               </div>
               <div className="flex items-center gap-1.5 flex-shrink-0">

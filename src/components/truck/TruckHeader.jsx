@@ -44,8 +44,8 @@ export default function TruckHeader({ truck }) {
             </span>
           )}
         </div>
-        <h1 className="font-heading text-2xl font-bold">{truck.name}{truck.is_sample && <DemoBadge />}</h1>
-        {truck.is_sample && (
+        <h1 className="font-heading text-2xl font-bold">{truck.name}{truck.is_demo && <DemoBadge />}</h1>
+        {truck.is_demo && (
           <p className="mt-2 text-xs rounded-md px-3 py-2" style={{ background: 'rgba(242,186,98,0.12)', color: '#F2BA62', border: '1px solid rgba(242,186,98,0.3)' }}>
             Demo truck. This is an example page showing what a finished CurbChef truck profile looks like.
           </p>

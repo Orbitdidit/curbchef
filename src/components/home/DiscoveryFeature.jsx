@@ -14,10 +14,10 @@ export default function DiscoveryFeature({ trucks }) {
         <Link to={`/truck/${truck.id}`} aria-label={`View ${truck.name}`}>
           <img src={truck.image_url || truck.cover_image_url || 'https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?w=900&q=80'} alt={truck.name} className="w-full h-full object-cover" />
           <div className="absolute inset-0 cc-feature-image" />
-          <span className="absolute top-4 left-4 bg-discovery-paper text-discovery-dark rounded-full px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider">{truck.is_sample ? 'Demo truck' : truck.is_live ? 'Live now' : truck.status === 'open' ? 'Open now' : 'Featured truck'}</span>
+          <span className="absolute top-4 left-4 bg-discovery-paper text-discovery-dark rounded-full px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider">{truck.is_demo ? 'Demo truck' : truck.is_live ? 'Live now' : truck.status === 'open' ? 'Open now' : 'Featured truck'}</span>
           <div className="absolute bottom-4 left-5 right-5">
             <p className="text-discovery-amber uppercase text-[10px] tracking-widest font-mono mb-2">{truck.cuisine_type?.replace(/_/g, ' ')} / Houston</p>
-            <h2 className="font-heading font-extrabold text-2xl leading-tight tracking-tight text-discovery-ink">{truck.name}{truck.is_sample && <DemoBadge />}</h2>
+            <h2 className="font-heading font-extrabold text-2xl leading-tight tracking-tight text-discovery-ink">{truck.name}{truck.is_demo && <DemoBadge />}</h2>
           </div>
         </Link>
       </div>

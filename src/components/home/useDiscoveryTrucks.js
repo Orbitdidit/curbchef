@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 
-const visible = { is_approved: true, $or: [{ is_sample: true }, { status: 'open' }] };
+const visible = { is_approved: true, $or: [{ is_demo: true }, { status: 'open' }] };
 // Food photos sell. Trucks with a real photo lead; trucks with no photo
 // (they'd fall back to a generic truck shot) go to the back of every rail.
 const hasPhoto = t => Boolean(t.image_url || t.cover_image_url);

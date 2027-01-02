@@ -1,10 +1,10 @@
 import React from 'react';
 
 /**
- * DemoBadge — marks sample trucks (FoodTruck.is_sample === true) so nobody
+ * DemoBadge — marks sample trucks (FoodTruck.is_demo === true) so nobody
  * mistakes them for real vendors. Sample trucks exist to show new operators
  * what a finished page looks like. Remove them at public launch by setting
- * is_sample trucks to is_approved:false (or deleting them).
+ * is_demo trucks to is_approved:false (or deleting them).
  */
 export default function DemoBadge({ className = '' }) {
   return (

@@ -8,7 +8,7 @@ import { uniqueByName } from '@/lib/uniqueByName';
 // Generates a contextual activity feed from real app data
 export default function ActivityFeed({ trucks }) {
   // One row per truck. Real trucks lead, live beats open, and demos always carry their tag.
-  const real = uniqueByName([...trucks].sort((a, b) => Number(!!a.is_sample) - Number(!!b.is_sample) || Number(!!b.is_live) - Number(!!a.is_live)));
+  const real = uniqueByName([...trucks].sort((a, b) => Number(!!a.is_demo) - Number(!!b.is_demo) || Number(!!b.is_live) - Number(!!a.is_live)));
   const liveTrucks = real.filter(t => t.is_live).slice(0, 2);
   const openTrucks = real.filter(t => t.status ==='open' && !liveTrucks.includes(t));
 
@@ -20,7 +20,7 @@ export default function ActivityFeed({ trucks }) {
       icon: Flame,
       iconColor:'var(--cc-d-paper-accent)',
       iconBg:'rgba(var(--cc-warm-red-rgb),0.12)',
-      text: <><span style={{ color:'var(--cc-on-cream)', fontWeight: 700 }}>{t.name}</span>{t.is_sample && <DemoBadge />} is <span style={{ color:'var(--cc-d-paper-accent)', fontWeight: 700 }}>LIVE</span></>,
+      text: <><span style={{ color:'var(--cc-on-cream)', fontWeight: 700 }}>{t.name}</span>{t.is_demo && <DemoBadge />} is <span style={{ color:'var(--cc-d-paper-accent)', fontWeight: 700 }}>LIVE</span></>,
       sub: t.live_description ||'Streaming now — tap to watch',
       href:'/live',
     });
@@ -32,7 +32,7 @@ export default function ActivityFeed({ trucks }) {
       icon: ShoppingBag,
       iconColor:'var(--cc-teal-on-cream)',
       iconBg:'rgba(var(--cc-accent-rgb),0.1)',
-      text: <><span style={{ color:'var(--cc-on-cream)', fontWeight: 700 }}>{t.name}</span>{t.is_sample && <DemoBadge />} is <span style={{ color:'var(--cc-teal-on-cream)', fontWeight: 700 }}>Open Now</span></>,
+      text: <><span style={{ color:'var(--cc-on-cream)', fontWeight: 700 }}>{t.name}</span>{t.is_demo && <DemoBadge />} is <span style={{ color:'var(--cc-teal-on-cream)', fontWeight: 700 }}>Open Now</span></>,
       sub: `${t.cuisine_type?.replace('_',' ')} · Accepting orders`,
       href: `/truck/${t.id}`,
     });
@@ -45,7 +45,7 @@ export default function ActivityFeed({ trucks }) {
       icon: Star,
       iconColor:'var(--cc-d-paper-accent)',
       iconBg:'rgba(251,191,36,0.1)',
-      text: <><span style={{ color:'var(--cc-on-cream)', fontWeight: 700 }}>{top.name}</span>{top.is_sample && <DemoBadge />} is a crowd favorite</>,
+      text: <><span style={{ color:'var(--cc-on-cream)', fontWeight: 700 }}>{top.name}</span>{top.is_demo && <DemoBadge />} is a crowd favorite</>,
       sub: `Rated ${top.rating?.toFixed(1) ||'5.0'} · ${top.total_orders} orders`,
       href: `/truck/${top.id}`,
     });
